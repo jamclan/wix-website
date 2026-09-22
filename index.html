@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CrowdCoursing</title>
+<meta name="description" content="CrowdCoursing builds the trusted infrastructure that connects people to the institutions accountable for them. VANTAGE for school communities. ORBIT for workforce pathways.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* ============================================================
+   CROWDCOURSING — PART 1 OF 2 (nav through team)
+   Palette taken from the CrowdCoursing mark: navy #001153 and
+   teal #0A7E96, with VANTAGE navy #0D1C33. Magenta appears
+   only inside the ORBIT card, where it belongs.
+   ============================================================ */
+
+:root{
+  /* LIGHT is now the default token set */
+  --ground:      #FFFFFF;
+  --ground-2:    #F1F4F9;
+  --surface:     #FFFFFF;
+  --surface-2:   #F1F4F9;
+
+  --ink:         #001153;   /* CrowdCoursing navy */
+  --ink-2:       #0D1C33;   /* VANTAGE navy */
+  --ink-soft:    #3B4A6B;
+  --muted:       #6B7793;
+  --line:        rgba(0,17,83,.12);
+  --line-strong: rgba(0,17,83,.22);
+
+  --teal:        #0A7E96;
+  --teal-lift:   #0FA0BC;
+  --navy:        #001153;
+  --plasma:      #CB1873;   /* ORBIT, light context only */
+  --arc: linear-gradient(100deg,#0A7E96 0%,#0B4C8C 52%,#001153 100%);
+  --on-accent:   #FFFFFF;
+
+  --maxw: 1240px;
+  --gutter: 28px;
+
+  --t-xs:   .72rem;
+  --t-sm:   .845rem;
+  --t-base: 1rem;
+  --t-md:   1.14rem;
+  --t-lg:   1.45rem;
+  --t-xl:   clamp(1.85rem, 1.2rem + 2.2vw, 2.9rem);
+  --t-2xl:  clamp(2.35rem, 1.3rem + 4vw, 4.1rem);
+  --t-3xl:  clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+
+  --sans:    "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Archivo", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Large monitors: widen the content column and scale type up a touch */
+@media (min-width:1700px){ :root{ --maxw:1400px; } html{ font-size:17px; } }
+@media (min-width:2300px){ :root{ --maxw:1560px; } html{ font-size:18px; } }
+
+/* ---- tone bands ---- */
+[data-tone="paper"]{ --ground:#FFFFFF; --surface:#F1F4F9; background:#FFFFFF; color:var(--ink); }
+[data-tone="light"]{ --ground:#F1F4F9; --surface:#FFFFFF; background:#F1F4F9; color:var(--ink); }
+[data-tone="navy"]{
+  --ground:      #050C1C;
+  --ground-2:    #081226;
+  --surface:     #0B1730;
+  --surface-2:   #12203E;
+  --ink:         #EAF0F8;
+  --ink-2:       #EAF0F8;
+  --ink-soft:    #A9B6CF;
+  --muted:       #74839F;
+  --line:        rgba(150,178,222,.15);
+  --line-strong: rgba(150,178,222,.30);
+  --teal:        #25B4CE;
+  --teal-lift:   #47CFE6;
+  --plasma:      #F0479B;
+  --arc: linear-gradient(100deg,#25B4CE 0%,#4F8AE0 55%,#93B9F2 100%);
+  --on-accent:   #050C1C;
+  background:#050C1C; color:var(--ink);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+html,body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+body{
+  background:#FFFFFF; color:#001153; min-width:0;
+  font-family:var(--sans); font-size:var(--t-base); font-weight:300; line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; height:auto; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; }
+:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; border-radius:2px; }
+
+/* Scrollbar visually hidden */
+html{ scrollbar-width:none; -ms-overflow-style:none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar{ width:0; height:0; display:none; }
+
+/* Bottom of this block: no trailing space, so the next Wix block sits flush */
+body > section:last-of-type{ padding-bottom:0 !important; margin-bottom:0 !important; }
+body > section:last-of-type .cc-wrap > :last-child,
+body > section:last-of-type .cc-team__grid{ margin-bottom:0; }
+
+/* ---------- primitives ---------- */
+.cc-wrap{
+  width:100%; max-width:var(--maxw); margin-inline:auto; min-width:0;
+  padding-left:max(var(--gutter), env(safe-area-inset-left));
+  padding-right:max(var(--gutter), env(safe-area-inset-right));
+}
+.cc-eyebrow{
+  font-family:var(--mono); font-size:var(--t-xs); font-weight:500;
+  letter-spacing:.19em; text-transform:uppercase; color:var(--muted);
+  display:flex; align-items:center; gap:12px; margin:0 0 22px;
+}
+.cc-eyebrow::before{ content:""; width:26px; height:1px; background:var(--arc); flex:0 0 auto; }
+h1,h2,h3,h4{
+  font-family:var(--display); font-weight:600; letter-spacing:-.028em;
+  line-height:1.05; text-wrap:balance; margin:0; color:var(--ink);
+  overflow-wrap:break-word;
+}
+p{ margin:0; }
+.cc-lead{ font-size:var(--t-md); color:var(--ink-soft); max-width:62ch; line-height:1.66; }
+
+.cc-btn{
+  display:inline-flex; align-items:center; gap:10px; padding:15px 26px; border-radius:2px;
+  border:1px solid var(--line-strong); background:transparent; color:var(--ink);
+  font-family:var(--mono); font-size:var(--t-xs); font-weight:500;
+  letter-spacing:.16em; text-transform:uppercase; cursor:pointer; text-align:center;
+  transition:border-color .28s ease, background-color .28s ease, transform .28s ease, color .28s ease;
+}
+.cc-btn:hover{ border-color:var(--teal); color:var(--teal); background:rgba(10,126,150,.06); transform:translateY(-2px); }
+.cc-btn .cc-arrow{ transition:transform .28s ease; }
+.cc-btn:hover .cc-arrow{ transform:translateX(4px); }
+.cc-btn--solid{ border-color:transparent; background:var(--arc); color:#FFFFFF; }
+.cc-btn--solid:hover{ background:var(--arc); color:#FFFFFF; filter:brightness(1.14); }
+
+.cc-section{ position:relative; padding:clamp(64px,9vw,142px) 0; scroll-margin-top:78px; }
+.cc-split{ display:grid; grid-template-columns:minmax(0,1fr); gap:44px; }
+.cc-split > *{ min-width:0; }
+.cc-rail{ display:none !important; }
+
+.cc-rise{ opacity:0; transform:translateY(26px); transition:opacity .85s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1); }
+.cc-rise.is-in{ opacity:1; transform:none; }
+
+/* ============================================================
+   NAV — solid white so the navy mark reads
+   ============================================================ */
+.cc-nav{
+  position:sticky; top:0; z-index:120; padding:16px 0;
+  background:rgba(255,255,255,.94); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .4s ease, padding .4s ease, box-shadow .4s ease;
+}
+.cc-nav.is-stuck{ padding:11px 0; border-bottom-color:var(--line); box-shadow:0 6px 28px rgba(0,17,83,.06); }
+.cc-nav__in{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.cc-mark{ display:inline-flex; align-items:center; gap:12px; white-space:nowrap; flex:0 0 auto; }
+.cc-mark img{ height:34px; width:auto; transition:height .4s ease; }
+.cc-nav.is-stuck .cc-mark img{ height:29px; }
+.cc-mark__word{
+  font-family:var(--display); font-variation-settings:"wdth" 88; font-weight:700;
+  font-size:1rem; letter-spacing:.13em; text-transform:uppercase; color:#001153;
+}
+.cc-nav__links{
+  display:flex; gap:30px; align-items:center;
+  font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.13em;
+  text-transform:uppercase; color:#3B4A6B;
+}
+.cc-nav__links a{ position:relative; padding:6px 0; transition:color .25s ease; white-space:nowrap; }
+.cc-nav__links a::after{ content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:linear-gradient(100deg,#0A7E96,#001153); transition:width .3s ease; }
+.cc-nav__links a:hover{ color:#001153; }
+.cc-nav__links a:hover::after{ width:100%; }
+.cc-nav__cta{ padding:11px 20px; flex:0 0 auto; }
+.cc-burger{ display:none; width:42px; height:42px; border:1px solid rgba(0,17,83,.22); border-radius:2px; background:transparent; cursor:pointer; position:relative; flex:0 0 auto; }
+.cc-burger span{ position:absolute; left:11px; right:11px; height:1px; background:#001153; transition:transform .3s ease; }
+.cc-burger span:nth-child(1){ top:16px; }
+.cc-burger span:nth-child(2){ top:24px; }
+.cc-burger.is-open span:nth-child(1){ transform:translateY(4px) rotate(45deg); }
+.cc-burger.is-open span:nth-child(2){ transform:translateY(-4px) rotate(-45deg); }
+.cc-mobile{
+  position:fixed; top:0; left:0; right:0;
+  height:100vh; height:min(100svh, 920px);
+  z-index:110; background:rgba(255,255,255,.985); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  display:flex; flex-direction:column; justify-content:center; gap:6px;
+  padding:0 max(28px, env(safe-area-inset-left)) 0 max(28px, env(safe-area-inset-right));
+  overflow-y:auto;
+  transform:translateY(-100%); transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.cc-mobile.is-open{ transform:none; }
+.cc-mobile a{ font-family:var(--display); font-size:1.9rem; font-weight:600; color:#001153; padding:11px 0; border-bottom:1px solid rgba(0,17,83,.12); }
+
+/* ============================================================
+   HERO — light, navy type, teal orbital field
+   ============================================================ */
+.cc-hero{
+  scroll-margin-top:0;
+  position:relative;
+  min-height:600px;
+  min-height:clamp(600px, 100svh, 940px);   /* clamped: a tall Wix iframe cannot inflate svh */
+  display:flex; align-items:center;
+  padding:74px 0 74px; overflow:hidden;
+  background:
+    radial-gradient(900px 560px at 72% 30%, rgba(10,126,150,.10), transparent 62%),
+    radial-gradient(760px 500px at 14% 84%, rgba(0,17,83,.07), transparent 64%),
+    linear-gradient(180deg,#FFFFFF 0%,#F4F7FB 100%);
+}
+#cc-orbits{ position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+.cc-hero__in{ position:relative; z-index:2; }
+.cc-hero__grid{ display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr); gap:56px; align-items:end; }
+.cc-hero__grid > *{ min-width:0; }
+.cc-hero h1{ font-size:var(--t-3xl); font-variation-settings:"wdth" 92; margin:0 0 26px; max-width:19ch; color:#001153; }
+.cc-hero h1 em{ font-style:normal; background:var(--arc); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.cc-hero__sub{ font-size:var(--t-md); color:var(--ink-soft); max-width:56ch; margin:0 0 38px; }
+.cc-hero__ctas{ display:flex; flex-wrap:wrap; gap:13px; }
+.cc-hero__side{ border-left:1px solid var(--line); padding-left:26px; }
+.cc-hero__stat{ padding:15px 0; border-bottom:1px solid var(--line); }
+.cc-hero__stat:last-child{ border-bottom:none; }
+.cc-hero__stat b{ display:block; font-family:var(--display); font-size:1.7rem; font-weight:700; font-variation-settings:"wdth" 84; letter-spacing:-.02em; line-height:1; margin-bottom:6px; color:var(--ink); }
+.cc-hero__stat span{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+
+.cc-trust{ position:relative; z-index:2; margin-top:clamp(46px,7vw,80px); padding-top:26px; border-top:1px solid var(--line); }
+.cc-trust__label{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin:0 0 16px; }
+.cc-trust__row{ display:flex; flex-wrap:wrap; gap:14px 30px; align-items:center; margin:0; padding:0; }
+.cc-trust__row li{
+  list-style:none; font-family:var(--display); font-variation-settings:"wdth" 92;
+  font-weight:500; font-size:.94rem; color:var(--ink-soft);
+  padding-right:30px; border-right:1px solid var(--line);
+}
+.cc-trust__row li:last-child{ border-right:none; padding-right:0; }
+
+/* ============================================================
+   01 PROBLEM
+   ============================================================ */
+.cc-prob__head{ margin-bottom:52px; }
+.cc-prob__head h2{ font-size:var(--t-2xl); max-width:19ch; margin-bottom:22px; }
+.cc-prob__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.cc-prob__card{
+  background:var(--surface); border:1px solid var(--line); padding:30px 26px 32px;
+  position:relative; min-width:0; transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+.cc-prob__card:hover{ transform:translateY(-4px); box-shadow:0 18px 44px rgba(0,17,83,.09); border-color:var(--line-strong); }
+.cc-prob__card span{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:22px; }
+.cc-prob__card h3{ font-size:1.22rem; font-variation-settings:"wdth" 92; margin-bottom:12px; }
+.cc-prob__card p{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.7; }
+
+/* ============================================================
+   02 COMMON LAYER
+   ============================================================ */
+.cc-layer__head{ margin-bottom:52px; }
+.cc-layer__head h2{ font-size:var(--t-2xl); max-width:19ch; margin-bottom:22px; }
+.cc-pillars{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+.cc-pillar{ background:var(--ground); padding:34px 30px 38px; position:relative; min-width:0; transition:background-color .4s ease; }
+.cc-pillar:hover{ background:var(--surface); }
+.cc-pillar__n{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.18em; color:var(--muted); display:block; margin-bottom:26px; }
+.cc-pillar h3{ font-size:1.55rem; font-variation-settings:"wdth" 88; margin-bottom:14px; }
+.cc-pillar p{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.7; }
+.cc-pillar__bar{ position:absolute; left:0; top:0; height:2px; width:0; background:var(--arc); transition:width .55s cubic-bezier(.2,.7,.2,1); }
+.cc-pillar:hover .cc-pillar__bar{ width:100%; }
+.cc-layer__close{
+  margin-top:44px; padding-left:22px; border-left:2px solid transparent; border-image:var(--arc) 1;
+  font-family:var(--display); font-size:var(--t-lg); font-weight:500;
+  font-variation-settings:"wdth" 92; letter-spacing:-.02em; line-height:1.34;
+  max-width:36ch; color:var(--ink);
+}
+
+/* ============================================================
+   03 PLATFORMS — VANTAGE stays in the house palette,
+   ORBIT gets its own dark world inside its card
+   ============================================================ */
+.cc-products__head{ max-width:60ch; margin-bottom:52px; }
+.cc-products__head h2{ font-size:var(--t-2xl); margin-bottom:20px; }
+.cc-prods{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.cc-prod{
+  position:relative; border:1px solid var(--line); min-width:0;
+  padding:38px 34px 34px; overflow:hidden; display:flex; flex-direction:column;
+  transition:border-color .4s ease, transform .4s ease, box-shadow .4s ease;
+}
+.cc-prod:hover{ transform:translateY(-5px); }
+
+.cc-prod--v{ background:#FFFFFF; }
+.cc-prod--v::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.6; transition:opacity .5s ease;
+  background:radial-gradient(620px 300px at 14% -16%, rgba(10,126,150,.16), transparent 66%); }
+.cc-prod--v:hover{ border-color:rgba(10,126,150,.45); box-shadow:0 22px 54px rgba(0,17,83,.11); }
+.cc-prod--v:hover::before{ opacity:1; }
+
+.cc-prod--o{
+  background:#07070E; border-color:rgba(240,71,155,.24); color:#EDF0F8;
+  --ink:#EDF0F8; --ink-soft:#B9C0D6; --muted:#7C8398; --line:rgba(180,170,220,.18); --line-strong:rgba(180,170,220,.32);
+}
+.cc-prod--o::before{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.65; transition:opacity .5s ease;
+  background:radial-gradient(620px 320px at 84% -14%, rgba(240,71,155,.28), transparent 66%); }
+.cc-prod--o:hover{ border-color:rgba(240,71,155,.58); box-shadow:0 22px 54px rgba(0,0,0,.35); }
+.cc-prod--o:hover::before{ opacity:1; }
+.cc-prod > *{ position:relative; z-index:1; }
+
+.cc-prod__tag{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.18em; text-transform:uppercase; margin:0 0 22px; }
+.cc-prod--v .cc-prod__tag{ color:#0A7E96; }
+.cc-prod--o .cc-prod__tag{ color:#F0479B; }
+.cc-prod__logo{ margin:0 0 20px; min-height:56px; display:flex; align-items:center; }
+.cc-prod--v .cc-prod__logo img{ height:38px; width:auto; }
+.cc-prod--o .cc-prod__logo img{ height:56px; width:auto; }
+.cc-prod h3{ font-size:var(--t-lg); font-variation-settings:"wdth" 92; margin:0 0 16px; max-width:23ch; color:var(--ink); }
+.cc-prod > p{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.72; margin:0 0 24px; max-width:46ch; }
+.cc-prod__list{
+  list-style:none; margin:0 0 24px; padding:24px 0 0;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 18px;
+  border-top:1px solid var(--line);
+}
+.cc-prod__list li{ font-size:var(--t-sm); color:var(--ink-soft); padding-left:16px; position:relative; line-height:1.5; }
+.cc-prod__list li::before{ content:""; position:absolute; left:0; top:.62em; width:6px; height:1px; }
+.cc-prod--v .cc-prod__list li::before{ background:#0A7E96; }
+.cc-prod--o .cc-prod__list li::before{ background:#F0479B; }
+.cc-prod__note{ font-size:var(--t-sm); color:var(--muted); border-left:1px solid var(--line-strong); padding-left:16px; margin:0 0 28px; line-height:1.62; }
+.cc-prod__foot{ margin-top:auto; }
+.cc-prod__foot .cc-btn{ width:100%; justify-content:space-between; }
+.cc-prod--v .cc-btn{ border-color:rgba(0,17,83,.22); color:#001153; }
+.cc-prod--v .cc-btn:hover{ border-color:#0A7E96; color:#0A7E96; background:rgba(10,126,150,.07); }
+.cc-prod--o .cc-btn{ border-color:rgba(240,71,155,.34); color:#EDF0F8; }
+.cc-prod--o .cc-btn:hover{ border-color:#F0479B; color:#F0479B; background:rgba(240,71,155,.10); }
+
+/* ============================================================
+   04 SOLUTIONS
+   ============================================================ */
+.cc-sol__head{ max-width:60ch; margin-bottom:44px; }
+.cc-sol__head h2{ font-size:var(--t-2xl); margin-bottom:20px; }
+.cc-tabs{ display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); margin-bottom:42px; }
+.cc-tab{
+  appearance:none; border:none; background:transparent; padding:16px 0; margin-right:32px;
+  font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.15em; text-transform:uppercase;
+  color:var(--muted); cursor:pointer; position:relative; transition:color .3s ease; text-align:left;
+}
+.cc-tab::after{ content:""; position:absolute; left:0; bottom:-1px; width:0; height:2px; background:var(--arc); transition:width .42s cubic-bezier(.2,.7,.2,1); }
+.cc-tab:hover{ color:var(--ink-soft); }
+.cc-tab[aria-selected="true"]{ color:var(--ink); }
+.cc-tab[aria-selected="true"]::after{ width:100%; }
+.cc-panel{ display:none; }
+.cc-panel.is-active{ display:grid; animation:ccFade .55s cubic-bezier(.2,.7,.2,1); }
+@keyframes ccFade{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+.cc-panel{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:52px; align-items:start; }
+.cc-panel > *{ min-width:0; }
+.cc-panel__l h3{ font-size:var(--t-xl); font-variation-settings:"wdth" 90; margin-bottom:18px; max-width:16ch; }
+.cc-panel__l p{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.72; margin:0 0 22px; max-width:44ch; }
+.cc-chip{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.13em; text-transform:uppercase;
+  padding:7px 13px; border:1px solid var(--line-strong); border-radius:100px; color:var(--ink-soft); margin:0 8px 8px 0;
+}
+.cc-chip::before{ content:""; width:6px; height:6px; border-radius:50%; }
+.cc-chip--v::before{ background:var(--teal); }
+.cc-chip--o::before{ background:var(--plasma); }
+.cc-caps{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.cc-caps li{ display:grid; grid-template-columns:38px minmax(0,1fr); gap:18px; padding:20px 0; border-bottom:1px solid var(--line); transition:padding-left .35s ease; }
+.cc-caps li:hover{ padding-left:10px; }
+.cc-caps b{ font-family:var(--mono); font-size:var(--t-xs); font-weight:400; letter-spacing:.14em; color:var(--muted); padding-top:5px; }
+.cc-caps strong{ display:block; font-family:var(--display); font-weight:600; font-size:var(--t-base); font-variation-settings:"wdth" 92; letter-spacing:-.012em; margin-bottom:5px; color:var(--ink); }
+.cc-caps span{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.62; }
+
+/* ============================================================
+   05 TRUST — the one deep-navy band
+   ============================================================ */
+.cc-trustlad__head{ max-width:58ch; margin-bottom:50px; }
+.cc-trustlad__head h2{ font-size:var(--t-2xl); margin-bottom:20px; }
+.cc-ladder{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+.cc-tier{ background:var(--ground); padding:30px 24px 34px; position:relative; min-width:0; transition:background-color .4s ease; }
+.cc-tier:hover{ background:var(--surface); }
+.cc-tier__lvl{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:20px; }
+.cc-tier h3{ font-size:1.28rem; font-variation-settings:"wdth" 88; margin-bottom:12px; }
+.cc-tier p{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.66; }
+.cc-tier__dot{ position:absolute; right:24px; top:30px; width:7px; height:7px; border-radius:50%; background:var(--arc); opacity:.4; transition:opacity .4s ease, transform .4s ease; }
+.cc-tier:hover .cc-tier__dot{ opacity:1; transform:scale(1.5); }
+
+.cc-metrics{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px; padding:40px 0; border-bottom:1px solid var(--line); margin:48px 0; }
+.cc-metric{ min-width:0; }
+.cc-metric b{
+  display:block; font-family:var(--display); font-variation-settings:"wdth" 80; font-weight:700;
+  font-size:clamp(2.2rem,1.4rem+2.2vw,3.2rem); line-height:1; letter-spacing:-.03em;
+  margin-bottom:12px; font-variant-numeric:tabular-nums;
+  background:var(--arc); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.cc-metric span{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.13em; text-transform:uppercase; color:var(--muted); display:block; line-height:1.6; }
+
+.cc-quote{ border:1px solid var(--line); background:var(--surface); padding:clamp(24px,4.2vw,54px); position:relative; overflow:hidden; margin:0; }
+.cc-quote::after{ content:""; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--arc); }
+.cc-quote blockquote{
+  margin:0 0 26px; font-family:var(--display); font-variation-settings:"wdth" 94; font-weight:500;
+  font-size:clamp(1.3rem,.9rem+1.4vw,2rem); line-height:1.28; letter-spacing:-.024em; max-width:28ch; color:var(--ink);
+}
+.cc-quote figcaption{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); line-height:1.8; }
+.cc-quote figcaption b{ color:var(--ink-soft); font-weight:500; }
+
+/* ============================================================
+   06 TEAM
+   ============================================================ */
+.cc-team__head{ max-width:56ch; margin-bottom:52px; }
+.cc-team__head h2{ font-size:var(--t-2xl); margin-bottom:20px; }
+.cc-team__grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; }
+.cc-person{
+  background:var(--surface); border:1px solid var(--line); padding:30px 28px 32px;
+  display:flex; flex-direction:column; min-width:0;
+  transition:transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+}
+.cc-person:hover{ transform:translateY(-4px); box-shadow:0 18px 44px rgba(0,17,83,.10); border-color:var(--line-strong); }
+.cc-avatar{
+  width:88px; height:88px; border-radius:50%; margin-bottom:22px;
+  display:grid; place-items:center; flex:0 0 auto;
+  background:var(--arc); padding:2px;
+}
+.cc-avatar__in{
+  width:100%; height:100%; border-radius:50%; overflow:hidden; background:var(--ground);
+  display:grid; place-items:center; font-family:var(--display); font-variation-settings:"wdth" 84;
+  font-weight:700; font-size:1.5rem; letter-spacing:.02em; color:var(--ink);
+}
+.cc-avatar__in img{
+  width:100%; height:100%; object-fit:cover; object-position:center center; display:none;
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.cc-avatar.has-img .cc-avatar__in img{ display:block; }
+.cc-avatar.has-img .cc-avatar__initials{ display:none; }
+.cc-person:hover .cc-avatar__in img{ transform:scale(1.06); }
+.cc-person h3{ font-size:1.3rem; font-variation-settings:"wdth" 90; margin-bottom:6px; }
+.cc-person__role{ font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin:0 0 16px; }
+.cc-person__bio{ color:var(--ink-soft); font-size:var(--t-sm); line-height:1.7; margin:0 0 22px; }
+.cc-person__link{
+  margin-top:auto; font-family:var(--mono); font-size:var(--t-xs); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink); display:inline-flex; align-items:center; gap:9px; padding-top:18px;
+  border-top:1px solid var(--line); transition:color .25s ease;
+}
+.cc-person__link:hover{ color:var(--teal); }
+
+
+/* ---- image fallbacks: text shows until a logo src is supplied ---- */
+.cc-mark img.is-missing{ display:none; }
+.cc-prod__logo-text{ display:none; font-family:var(--display); font-weight:700; font-variation-settings:"wdth" 84; font-size:1.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+.cc-prod__logo img.is-missing{ display:none; }
+.cc-prod__logo img.is-missing + .cc-prod__logo-text{ display:inline-block; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .cc-hero__grid{ grid-template-columns:1fr; gap:44px; }
+  .cc-hero__side{ border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:10px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .cc-hero__stat{ border-bottom:none; }
+  .cc-split{ grid-template-columns:1fr; gap:20px; }
+  .cc-panel{ grid-template-columns:1fr; gap:34px; }
+  .cc-ladder{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cc-metrics{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px 26px; }
+}
+/* Nav links + CTA no longer fit beside the wordmark below ~1040px, so switch to the burger here */
+@media (max-width:1040px){
+  .cc-nav__links,.cc-nav__cta{ display:none; }
+  .cc-burger{ display:block; }
+}
+@media (max-width:940px){
+  .cc-pillars,.cc-prods,.cc-prob__grid,.cc-team__grid{ grid-template-columns:1fr; }
+  .cc-prod{ padding:30px 24px 28px; }
+  .cc-tab{ margin-right:22px; padding:14px 0; }
+  .cc-section{ scroll-margin-top:70px; }
+}
+@media (max-width:620px){
+  :root{ --gutter:20px; }
+  .cc-hero{ padding:48px 0 56px; }
+  .cc-hero h1{ margin-bottom:20px; }
+  .cc-hero__sub{ margin-bottom:28px; }
+  .cc-hero__ctas .cc-btn{ flex:1 1 100%; justify-content:center; }
+  .cc-hero__side{ grid-template-columns:repeat(2,1fr); gap:14px 18px; }
+  .cc-trust__row{ flex-direction:column; align-items:flex-start; gap:10px; }
+  .cc-trust__row li{ border-right:none; padding-right:0; }
+  .cc-prob__head,.cc-layer__head,.cc-products__head,.cc-sol__head,.cc-trustlad__head,.cc-team__head{ margin-bottom:34px; }
+  .cc-prob__card,.cc-person{ padding:26px 22px 28px; }
+  .cc-pillar{ padding:28px 22px 30px; }
+  .cc-tier{ padding:26px 20px 28px; }
+  .cc-prod__list{ grid-template-columns:1fr; }
+  .cc-ladder{ grid-template-columns:1fr; }
+  .cc-metrics{ gap:28px 20px; padding:32px 0; margin:36px 0; }
+  .cc-caps li{ grid-template-columns:30px minmax(0,1fr); gap:12px; padding:16px 0; }
+  .cc-caps li:hover{ padding-left:0; }
+  .cc-layer__close{ margin-top:32px; padding-left:16px; }
+  .cc-mobile a{ font-size:1.6rem; padding:10px 0; }
+}
+@media (max-width:400px){
+  :root{ --gutter:16px; }
+  .cc-btn{ padding:14px 18px; }
+  .cc-nav__in{ gap:12px; }
+  .cc-metrics{ grid-template-columns:1fr; }
+  .cc-avatar{ width:76px; height:76px; }
+}
+/* Short landscape phones: let the hero size to its content */
+@media (max-height:520px) and (orientation:landscape){
+  .cc-hero{ min-height:0; padding:44px 0; }
+}
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  .cc-rise{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="cc-nav" id="ccNav">
+  <div class="cc-wrap cc-nav__in">
+    <a href="#top" class="cc-mark">
+      <!-- PASTE your existing CrowdCoursing base64 data URI into this src (or set LOGOS.crowdcoursing in the script below) -->
+      <img id="ccNavLogo" src="" alt="CrowdCoursing">
+      <span class="cc-mark__word">CrowdCoursing</span>
+    </a>
+    <nav class="cc-nav__links" aria-label="Primary">
+      <a href="#problem">The Problem</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#trust">Trust</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2HaDlreHhOnm3bPJUUn8e12eiFhwPTTdSxR7XrKLexB0XUO9NgWsadhYwS5Yh7AFuq2c1onWUW" class="cc-btn cc-btn--solid cc-nav__cta" data-book target="_blank" rel="noopener">Request a briefing</a>
+    <button class="cc-burger" id="ccBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="cc-mobile" id="ccMobile">
+  <a href="#problem">The Problem</a>
+  <a href="#platforms">Platforms</a>
+  <a href="#solutions">Solutions</a>
+  <a href="#trust">Trust</a>
+  <a href="#team">Team</a>
+  <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2HaDlreHhOnm3bPJUUn8e12eiFhwPTTdSxR7XrKLexB0XUO9NgWsadhYwS5Yh7AFuq2c1onWUW" data-book target="_blank" rel="noopener">Request a briefing</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="cc-hero" id="top">
+  <canvas id="cc-orbits" aria-hidden="true"></canvas>
+  <div class="cc-wrap cc-hero__in">
+    <div class="cc-hero__grid">
+      <div>
+        <p class="cc-eyebrow">Connection infrastructure for public institutions</p>
+        <h1>The trusted layer between people and the <em>institutions accountable for them.</em></h1>
+        <p class="cc-hero__sub">CrowdCoursing verifies people, connects them to where they are needed, and proves the outcome. One infrastructure, two platforms: VANTAGE for school communities, ORBIT for workforce pathways.</p>
+        <div class="cc-hero__ctas">
+          <a href="#platforms" class="cc-btn cc-btn--solid">See both platforms <span class="cc-arrow">&#8594;</span></a>
+          <a href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2HaDlreHhOnm3bPJUUn8e12eiFhwPTTdSxR7XrKLexB0XUO9NgWsadhYwS5Yh7AFuq2c1onWUW" class="cc-btn" data-book target="_blank" rel="noopener">Request a briefing</a>
+        </div>
+      </div>
+      <aside class="cc-hero__side" aria-label="At a glance">
+        <div class="cc-hero__stat"><b>2</b><span>Platforms, one infrastructure</span></div>
+        <div class="cc-hero__stat"><b>4</b><span>Campus to national scale</span></div>
+        <div class="cc-hero__stat"><b>80+</b><span>Languages supported</span></div>
+        <div class="cc-hero__stat"><b>Hours</b><span>To go live, not months</span></div>
+      </aside>
+    </div>
+
+    <div class="cc-trust">
+      <p class="cc-trust__label">Deployed with</p>
+      <ul class="cc-trust__row">
+        <li>Space Florida</li>
+        <li>NASA-Designated Aerospace Workforce Hub</li>
+        <li>University of Florida</li>
+        <li>Alachua County Public Schools</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 THE PROBLEM ============ -->
+<section class="cc-section" id="problem" data-tone="light">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>01</b>The problem</div>
+    <div>
+      <div class="cc-prob__head cc-rise">
+        <p class="cc-eyebrow">The problem we solve for institutions</p>
+        <h2>Institutions are accountable for people they do not employ.</h2>
+        <p class="cc-lead">A district answers for every volunteer, contractor and provider who walks through the door. A state workforce program answers for learners moving between schools, colleges, training providers and employers. In both cases the people are essential, the accountability is total, and the systems were never built for it.</p>
+      </div>
+      <div class="cc-prob__grid">
+        <article class="cc-prob__card cc-rise">
+          <span>Failure 01</span>
+          <h3>No single record of who is cleared</h3>
+          <p>Background checks sit in a filing cabinet, a shared drive and three different inboxes. The same person is re-vetted at every campus, every program, every year.</p>
+        </article>
+        <article class="cc-prob__card cc-rise">
+          <span>Failure 02</span>
+          <h3>No line of sight once people are inside</h3>
+          <p>Paper sign-in sheets and partner spreadsheets cannot tell a principal who is on site right now, or a program officer where a learner went after the credential.</p>
+        </article>
+        <article class="cc-prob__card cc-rise">
+          <span>Failure 03</span>
+          <h3>No evidence when someone asks</h3>
+          <p>Funders, boards and parents ask the same question: show me. Reporting gets reconstructed by hand, weeks late, from records that were never designed to be evidence.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 THE COMMON LAYER ============ -->
+<section class="cc-section" id="layer" data-tone="paper">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>02</b>The common layer</div>
+    <div>
+      <div class="cc-layer__head cc-rise">
+        <p class="cc-eyebrow">What CrowdCoursing is</p>
+        <h2>Every program we run does the same three things.</h2>
+        <p class="cc-lead">We built the infrastructure for that problem once, then pointed it at two markets. Schools and state workforce programs run on the same engine, so a person cleared in one place is not rebuilt from scratch in the other.</p>
+      </div>
+      <div class="cc-pillars">
+        <article class="cc-pillar cc-rise"><span class="cc-pillar__bar"></span>
+          <span class="cc-pillar__n">Step 01</span>
+          <h3>Verify</h3>
+          <p>Identity, background checks, credentials and clearances resolved before anyone sets foot on a campus or a job site. One vetted record, reusable across every program a person joins.</p>
+        </article>
+        <article class="cc-pillar cc-rise"><span class="cc-pillar__bar"></span>
+          <span class="cc-pillar__n">Step 02</span>
+          <h3>Connect</h3>
+          <p>Match verified people to where they are needed: a classroom, a tutoring block, a community event, an internship, an apprenticeship, an employer. Eligibility, capacity and scheduling in the same place.</p>
+        </article>
+        <article class="cc-pillar cc-rise"><span class="cc-pillar__bar"></span>
+          <span class="cc-pillar__n">Step 03</span>
+          <h3>Prove</h3>
+          <p>Hours, participation, competencies and compliance captured as they happen, not reconstructed at audit time. Reporting a principal, a superintendent or a state agency can act on the same day.</p>
+        </article>
+      </div>
+      <p class="cc-layer__close cc-rise">VANTAGE and ORBIT are the same infrastructure, aimed at two different problems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 THE PLATFORMS ============ -->
+<section class="cc-section" id="platforms" data-tone="light">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>03</b>The platforms</div>
+    <div>
+      <div class="cc-products__head cc-rise">
+        <p class="cc-eyebrow">Two front doors</p>
+        <h2>Start with the problem in front of you.</h2>
+        <p class="cc-lead">Both platforms sit on the same verified-people engine. Institutions that run both never maintain the same record twice.</p>
+      </div>
+
+      <div class="cc-prods">
+
+        <article class="cc-prod cc-prod--v cc-rise">
+          <p class="cc-prod__tag">Platform 01 / School communities</p>
+          <!-- PASTE your existing VANTAGE base64 data URI into this src (or set LOGOS.vantage in the script below) -->
+          <p class="cc-prod__logo"><img src="" data-logo="vantage" alt="VANTAGE"><span class="cc-prod__logo-text">VANTAGE</span></p>
+          <h3>Safety and engagement, starting with smart people management.</h3>
+          <p>One secure platform for visitors, volunteers, providers and programs. Verified entry at the front desk, coordinated community partners behind it, and district-wide visibility across every campus.</p>
+          <ul class="cc-prod__list">
+            <li>Visitor check-in and printed ID badges</li>
+            <li>Smart alerts on flagged individuals</li>
+            <li>Real-time campus activity map</li>
+            <li>Background checks and pre-approval</li>
+            <li>QR-code event access</li>
+            <li>Volunteer and provider scheduling</li>
+            <li>Room and resource booking</li>
+            <li>Hours and role tracking</li>
+            <li>Role-based dashboards</li>
+            <li>Multi-campus district reporting</li>
+          </ul>
+          <p class="cc-prod__note">Built for schools by educators. Support from the people who build the product, not a ticket queue. Live in hours, not months.</p>
+          <div class="cc-prod__foot">
+            <a class="cc-btn" href="https://www.crowdcoursing.com/vantage">Explore VANTAGE <span class="cc-arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+        <article class="cc-prod cc-prod--o cc-rise">
+          <p class="cc-prod__tag">Platform 02 / Workforce pathways</p>
+          <!-- PASTE your existing ORBIT base64 data URI into this src (or set LOGOS.orbit in the script below) -->
+          <p class="cc-prod__logo"><img src="" data-logo="orbit" alt="ORBIT"><span class="cc-prod__logo-text">ORBIT</span></p>
+          <h3>From first exposure to first job, tracked end to end.</h3>
+          <p>ORBIT connects learners to industry. Career exploration in middle and high school, credentials and technical education, internships and apprenticeships, then a talent portal that puts verified, job-ready people in front of employers.</p>
+          <ul class="cc-prod__list">
+            <li>Statewide talent portal</li>
+            <li>Career exploration, grades 6 to 12</li>
+            <li>Credential and CTE pathway tracking</li>
+            <li>Internship and apprenticeship placement</li>
+            <li>Employer competency mapping</li>
+            <li>Industry partner network</li>
+            <li>Workforce board reporting</li>
+            <li>Longitudinal outcome data</li>
+          </ul>
+          <p class="cc-prod__note">Deployed as Space Florida ORBIT, part of a statewide program backed by USD 1.5M in NASA funding across six competency areas: aerospace, advanced manufacturing, construction, cybersecurity and IT, logistics, and semiconductors.</p>
+          <div class="cc-prod__foot">
+            <a class="cc-btn" href="https://www.spacefloridaorbit.com/" target="_blank" rel="noopener">Explore ORBIT <span class="cc-arrow">&#8594;</span></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 SOLUTIONS ============ -->
+<section class="cc-section" id="solutions" data-tone="paper">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>04</b>Solutions</div>
+    <div>
+      <div class="cc-sol__head cc-rise">
+        <p class="cc-eyebrow">By outcome, not by feature</p>
+        <h2>Four problems institutions bring us.</h2>
+        <p class="cc-lead">Each one is delivered by one or both platforms, depending on the mandate you are working to.</p>
+      </div>
+
+      <div class="cc-tabs" role="tablist" aria-label="Solutions by outcome">
+        <button class="cc-tab" role="tab" id="tab-1" aria-controls="pan-1" aria-selected="true">Safety &amp; Access</button>
+        <button class="cc-tab" role="tab" id="tab-2" aria-controls="pan-2" aria-selected="false">Community Capacity</button>
+        <button class="cc-tab" role="tab" id="tab-3" aria-controls="pan-3" aria-selected="false">Workforce Pathways</button>
+        <button class="cc-tab" role="tab" id="tab-4" aria-controls="pan-4" aria-selected="false">Oversight &amp; Compliance</button>
+      </div>
+
+      <div class="cc-panel is-active" role="tabpanel" id="pan-1" aria-labelledby="tab-1">
+        <div class="cc-panel__l">
+          <h3>Know exactly who is on site, in real time.</h3>
+          <p>Every adult on a campus is identified, screened and logged before they get past the front desk. Flagged individuals trigger an alert, not a form. Leadership sees live activity across every building at once.</p>
+          <span class="cc-chip cc-chip--v">VANTAGE</span>
+        </div>
+        <ul class="cc-caps">
+          <li><b>01</b><div><strong>Screened check-in</strong><span>ID scan, watchlist screening and a printed badge in a single pass at reception.</span></div></li>
+          <li><b>02</b><div><strong>Pre-approval and background checks</strong><span>Volunteers and providers are cleared before the day, not questioned at the door.</span></div></li>
+          <li><b>03</b><div><strong>Live campus map</strong><span>Who is on site, where, and under whose supervision, updated as people move.</span></div></li>
+          <li><b>04</b><div><strong>Emergency-ready rosters</strong><span>An accurate on-site list first responders can use the moment they arrive.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="cc-panel" role="tabpanel" id="pan-2" aria-labelledby="tab-2" hidden>
+        <div class="cc-panel__l">
+          <h3>Turn goodwill into scheduled, useful hours.</h3>
+          <p>Most schools do not have a volunteer shortage, they have a coordination shortage. We take the parents, tutors, mentors, nonprofits and providers already willing to help and put them in the right room at the right time.</p>
+          <span class="cc-chip cc-chip--v">VANTAGE</span>
+        </div>
+        <ul class="cc-caps">
+          <li><b>01</b><div><strong>Volunteer and provider scheduling</strong><span>Shifts, roles and recurring commitments managed by the coordinator, not a spreadsheet.</span></div></li>
+          <li><b>02</b><div><strong>QR-code event access</strong><span>Open nights, sports days and community events run without a paper sign-in queue.</span></div></li>
+          <li><b>03</b><div><strong>Room and resource booking</strong><span>Community partners book the space they need without a chain of emails.</span></div></li>
+          <li><b>04</b><div><strong>Access in 80+ languages</strong><span>Families participate in the language they speak, from any device.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="cc-panel" role="tabpanel" id="pan-3" aria-labelledby="tab-3" hidden>
+        <div class="cc-panel__l">
+          <h3>Build the pipeline, then prove it filled.</h3>
+          <p>A state can fund career exploration, technical education and apprenticeships and still lose the learner between each step. ORBIT holds the thread from a middle-school careers session through to a verified hire.</p>
+          <span class="cc-chip cc-chip--o">ORBIT</span>
+        </div>
+        <ul class="cc-caps">
+          <li><b>01</b><div><strong>Early career exposure</strong><span>Structured industry exposure for middle and high school students, mapped to real competency areas.</span></div></li>
+          <li><b>02</b><div><strong>Credential and CTE tracking</strong><span>Every credential a learner earns follows them, portable across districts and providers.</span></div></li>
+          <li><b>03</b><div><strong>Internships and apprenticeships</strong><span>Placement, supervision and hours managed on the same record as the training.</span></div></li>
+          <li><b>04</b><div><strong>Statewide talent portal</strong><span>Employers search verified, job-ready candidates by competency, credential and region.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="cc-panel" role="tabpanel" id="pan-4" aria-labelledby="tab-4" hidden>
+        <div class="cc-panel__l">
+          <h3>Reporting that stands up to an audit.</h3>
+          <p>If it is funded, it has to be evidenced. Both platforms capture participation as it happens, so district, regional and state reporting is a filter, not a three-week reconstruction.</p>
+          <span class="cc-chip cc-chip--v">VANTAGE</span><span class="cc-chip cc-chip--o">ORBIT</span>
+        </div>
+        <ul class="cc-caps">
+          <li><b>01</b><div><strong>Role-based dashboards</strong><span>A principal, a coordinator, a superintendent and a state program officer each see their own view.</span></div></li>
+          <li><b>02</b><div><strong>Multi-campus and regional rollup</strong><span>Aggregate across sites, districts or workforce regions without exporting anything.</span></div></li>
+          <li><b>03</b><div><strong>Verified hours and participation</strong><span>Time-stamped at the point of activity, tied to a verified identity.</span></div></li>
+          <li><b>04</b><div><strong>Grant and program evidence</strong><span>Outcome data structured for the funder who asked for it, on demand.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 TRUST ============ -->
+<section class="cc-section" id="trust" data-tone="navy">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>05</b>Trust</div>
+    <div>
+      <div class="cc-trustlad__head cc-rise">
+        <p class="cc-eyebrow">Track record</p>
+        <h2>Trusted at campus, district, state and national level.</h2>
+        <p class="cc-lead">The same platform has to satisfy a front-desk administrator and a federal program officer. We are built for both ends of that, and we have earned the right to sit in each conversation.</p>
+      </div>
+
+      <div class="cc-ladder">
+        <article class="cc-tier cc-rise"><span class="cc-tier__dot"></span>
+          <span class="cc-tier__lvl">Level 01</span>
+          <h3>Campus</h3>
+          <p>Front-desk staff, teachers and coordinators use it every day without training decks. If it does not work at the desk, nothing above it matters.</p>
+        </article>
+        <article class="cc-tier cc-rise"><span class="cc-tier__dot"></span>
+          <span class="cc-tier__lvl">Level 02</span>
+          <h3>District</h3>
+          <p>Superintendents and safety directors get consistency across every campus, and one reporting view instead of a dozen local workarounds.</p>
+        </article>
+        <article class="cc-tier cc-rise"><span class="cc-tier__dot"></span>
+          <span class="cc-tier__lvl">Level 03</span>
+          <h3>State</h3>
+          <p>Named delivery partner in Project ORBIT, Florida's statewide aerospace workforce initiative, alongside state agencies, workforce boards and technical colleges.</p>
+        </article>
+        <article class="cc-tier cc-rise"><span class="cc-tier__dot"></span>
+          <span class="cc-tier__lvl">Level 04</span>
+          <h3>National</h3>
+          <p>Our work sits inside a NASA-designated Aerospace Skilled Technical Workforce Hub, one of seven awarded nationally.</p>
+        </article>
+      </div>
+
+      <div class="cc-metrics cc-rise">
+        <div class="cc-metric"><b data-count="1.5" data-prefix="$" data-suffix="M">$1.5M</b><span>NASA funding behind Project ORBIT</span></div>
+        <div class="cc-metric"><b data-count="7">7</b><span>NASA-designated hubs nationally</span></div>
+        <div class="cc-metric"><b data-count="6">6</b><span>Industry competency areas</span></div>
+        <div class="cc-metric"><b data-count="80" data-suffix="+">80+</b><span>Languages supported</span></div>
+      </div>
+
+      <figure class="cc-quote cc-rise">
+        <blockquote>Florida's aerospace industry is only as strong as the talent behind it.</blockquote>
+        <figcaption><b>Rob Long</b><br>President &amp; CEO, Space Florida<br>On the launch of Project ORBIT, in which CrowdCoursing is a named partner</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 TEAM ============ -->
+<section class="cc-section" id="team" data-tone="light">
+  <div class="cc-wrap cc-split">
+    <div class="cc-rail"><i></i><b>06</b>Team</div>
+    <div>
+      <div class="cc-team__head cc-rise">
+        <p class="cc-eyebrow">Meet the team</p>
+        <h2>Small team. Direct access. No ticket queue.</h2>
+        <p class="cc-lead">When a district or a state agency calls, they reach the people who build and run the platform. That is not a support policy, it is the reason deployments take hours instead of quarters.</p>
+      </div>
+
+      <div class="cc-team__grid">
+        <article class="cc-person cc-rise">
+          <!-- PASTE your existing Ishan base64 data URI into this img src (or set PHOTOS.ishan in the script below) -->
+          <div class="cc-avatar" data-photo="ishan"><div class="cc-avatar__in"><img src="" alt="Ishan Kulkarni"><span class="cc-avatar__initials">IK</span></div></div>
+          <h3>Ishan Kulkarni</h3>
+          <p class="cc-person__role">Founder &amp; CEO</p>
+          <p class="cc-person__bio">Repeat founder with over a decade in product, taking ideas from first sketch to statewide scale. Ishan leads CrowdCoursing's work with state agencies and industry partners, and sits in the rooms where policy, funding and delivery meet.</p>
+          <a class="cc-person__link" href="https://www.linkedin.com/in/ishankulkarni/" target="_blank" rel="noopener">LinkedIn <span class="cc-arrow">&#8594;</span></a>
+        </article>
+
+        <article class="cc-person cc-rise">
+          <!-- PASTE your existing Ben base64 data URI into this img src (or set PHOTOS.ben in the script below) -->
+          <div class="cc-avatar" data-photo="ben"><div class="cc-avatar__in"><img src="" alt="Ben Clark"><span class="cc-avatar__initials">BC</span></div></div>
+          <h3>Ben Clark</h3>
+          <p class="cc-person__role">Founder &amp; CTO</p>
+          <p class="cc-person__bio">Ben architects the verified-people engine both platforms run on, and the security and data model that lets a public institution say yes. Districts and agencies talk to him directly, which is why fixes ship in days.</p>
+          <a class="cc-person__link" href="https://www.linkedin.com/in/ben-clark-software-engineer/" target="_blank" rel="noopener">LinkedIn <span class="cc-arrow">&#8594;</span></a>
+        </article>
+
+        <article class="cc-person cc-rise">
+          <!-- PASTE your existing Steve base64 data URI into this img src (or set PHOTOS.steve in the script below) -->
+          <div class="cc-avatar" data-photo="steve"><div class="cc-avatar__in"><img src="" alt="Steve Ruder"><span class="cc-avatar__initials">SR</span></div></div>
+          <h3>Steve Ruder</h3>
+          <p class="cc-person__role">Strategic Partnerships</p>
+          <p class="cc-person__bio">Steve has spent his career connecting education and career readiness to real employment outcomes. He leads the partnerships that turn ORBIT from a platform into a pipeline, working with employers, workforce boards and institutions.</p>
+          <a class="cc-person__link" href="https://www.linkedin.com/in/steveruder/" target="_blank" rel="noopener">LinkedIn <span class="cc-arrow">&#8594;</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     CONFIG
+     Logos and photos: either paste your base64 data URI straight
+     into the matching <img src=""> above, or put a Wix Media URL
+     here and it is applied at load. A Wix URL here wins over src.
+     Do NOT paste a media.licdn.com link: those are signed and expire.
+     ============================================================ */
+  var LOGOS = {
+    crowdcoursing: "",   // nav mark, e.g. "https://static.wixstatic.com/.../cc.png"
+    vantage:       "",
+    orbit:         ""
+  };
+  var PHOTOS = { ishan:"", ben:"", steve:"" };
+
+  /* Live URL of the page this block sits on. Used when an anchor target
+     lives in a different block (Contact) or when this is embedded in a
+     Wix iframe, where in-document scrolling does nothing. */
+  var PAGE_URL = "https://www.crowdcoursing.com/";
+
+  /* Booking link behind every "Request a briefing" button.
+     Change it here and all three update. */
+  var BOOKING_URL = "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2HaDlreHhOnm3bPJUUn8e12eiFhwPTTdSxR7XrKLexB0XUO9NgWsadhYwS5Yh7AFuq2c1onWUW";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- images: apply overrides, then fall back gracefully ---------- */
+  function hasSrc(img){ var s = img.getAttribute("src"); return !!(s && s.trim()); }
+
+  var navLogo = document.getElementById("ccNavLogo");
+  if (LOGOS.crowdcoursing) navLogo.src = LOGOS.crowdcoursing;
+  document.querySelectorAll("[data-logo]").forEach(function(img){
+    var key = img.getAttribute("data-logo");
+    if (LOGOS[key]) img.src = LOGOS[key];
+  });
+  document.querySelectorAll("[data-photo]").forEach(function(el){
+    var img = el.querySelector("img");
+    var url = PHOTOS[el.getAttribute("data-photo")];
+    if (url) img.src = url;
+    if (hasSrc(img)) el.classList.add("has-img");
+    img.addEventListener("error", function(){ el.classList.remove("has-img"); });
+  });
+  /* An empty or broken logo hides itself so the text fallback shows instead of a broken-image icon */
+  document.querySelectorAll("#ccNavLogo, [data-logo]").forEach(function(img){
+    function hide(){ img.classList.add("is-missing"); }
+    if (!hasSrc(img)) hide();
+    img.addEventListener("error", hide);
+    img.addEventListener("load", function(){ img.classList.remove("is-missing"); });
+  });
+
+  if (BOOKING_URL){
+    document.querySelectorAll("[data-book]").forEach(function(a){
+      a.setAttribute("href", BOOKING_URL);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    });
+  }
+
+  /* ---------- anchor routing: works inline, in an iframe, and across blocks ---------- */
+  function canScrollSelf(){
+    return document.documentElement.scrollHeight > window.innerHeight + 40;
+  }
+  function anchorUrl(id){
+    return PAGE_URL.replace(/#.*$/, "").replace(/\/+$/, "") + "/#" + id;
+  }
+  function routeAnchor(href, e){
+    var id = String(href).replace(/^.*#/, "");
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && canScrollSelf()){
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      return;
+    }
+    e.preventDefault();
+    var top = false;
+    try { top = (window.self === window.top); } catch(err){ top = false; }
+    if (top){ window.location.hash = id; return; }
+    try { window.top.location.href = anchorUrl(id); return; } catch(err){}
+    window.open(anchorUrl(id), "_top");
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){ routeAnchor(a.getAttribute("href"), e); });
+  });
+
+  /* ---------- sticky nav ---------- */
+  var nav = document.getElementById("ccNav");
+  function onScroll(){ nav.classList.toggle("is-stuck", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var burger = document.getElementById("ccBurger");
+  var mobile = document.getElementById("ccMobile");
+  function closeMobile(){
+    burger.classList.remove("is-open"); mobile.classList.remove("is-open");
+    burger.setAttribute("aria-expanded","false"); document.body.style.overflow = "";
+  }
+  burger.addEventListener("click", function(){
+    var open = burger.classList.toggle("is-open");
+    mobile.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", open ? "true":"false");
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  mobile.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMobile); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeMobile(); });
+  /* If the viewport grows past the burger breakpoint while the menu is open, reset it */
+  window.addEventListener("resize", function(){ if (window.innerWidth > 1040) closeMobile(); }, {passive:true});
+
+  /* ---------- scroll reveal ---------- */
+  var risers = document.querySelectorAll(".cc-rise");
+  if ("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
+        el.style.transitionDelay = Math.min(Math.max(idx,0)*90, 360) + "ms";
+        el.classList.add("is-in");
+        io.unobserve(el);
+      });
+    }, {rootMargin:"0px 0px -12% 0px", threshold:.12});
+    risers.forEach(function(el){ io.observe(el); });
+  } else {
+    risers.forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".cc-tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".cc-panel"));
+  function selectTab(i){
+    tabs.forEach(function(t,n){ t.setAttribute("aria-selected", n===i?"true":"false"); });
+    panels.forEach(function(p,n){
+      p.classList.toggle("is-active", n===i);
+      if (n===i) p.removeAttribute("hidden"); else p.setAttribute("hidden","");
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click", function(){ selectTab(i); });
+    t.addEventListener("keydown", function(e){
+      var n = null;
+      if (e.key === "ArrowRight") n = (i+1)%tabs.length;
+      if (e.key === "ArrowLeft")  n = (i-1+tabs.length)%tabs.length;
+      if (n !== null){ e.preventDefault(); selectTab(n); tabs[n].focus(); }
+    });
+  });
+
+  /* ---------- animated metrics ---------- */
+  function runCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var prefix = el.getAttribute("data-prefix") || "";
+    var suffix = el.getAttribute("data-suffix") || "";
+    var dec = String(target).indexOf(".") > -1 ? 1 : 0;
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts-start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      el.textContent = prefix + (target*eased).toFixed(dec) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window && !reduce){
+    var mo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ runCount(en.target); mo.unobserve(en.target); } });
+    }, {threshold:.5});
+    document.querySelectorAll("[data-count]").forEach(function(el){ mo.observe(el); });
+  }
+
+  /* ============================================================
+     HERO ORBITS — the CrowdCoursing arc, drawn in teal and navy
+     on light. Echoes the swoosh through the C in the mark.
+     ============================================================ */
+  var cvs = document.getElementById("cc-orbits");
+  if (cvs && cvs.getContext){
+    var ctx = cvs.getContext("2d");
+    var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+    var mx=0,my=0,tx=0,ty=0,RINGS=[];
+
+    function build(){
+      RINGS = [];
+      var count = W < 760 ? 4 : 7;
+      for (var i=0;i<count;i++){
+        var t = i/(count-1||1);
+        RINGS.push({
+          rx:(0.32 + t*0.50)*Math.min(W,1500),
+          ry:(0.32 + t*0.50)*Math.min(W,1500)*(0.19 + t*0.10),
+          tilt:(-15 - t*9)*Math.PI/180,
+          spd:0.00016 + (1-t)*0.00028,
+          ph:Math.random()*Math.PI*2,
+          depth:0.30 + t*0.70,
+          nodes:2 + (i%3)
+        });
+      }
+    }
+    function resize(){
+      var r = cvs.getBoundingClientRect();
+      W = r.width; H = r.height;
+      cvs.width = Math.round(W*DPR); cvs.height = Math.round(H*DPR);
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      build();
+      if (reduce) draw(0);
+    }
+    function ringStroke(rx){
+      var g = ctx.createLinearGradient(-rx,0,rx,0);
+      g.addColorStop(0,   "rgba(10,126,150,0)");
+      g.addColorStop(0.22,"rgba(10,126,150,0.62)");
+      g.addColorStop(0.58,"rgba(11,76,140,0.50)");
+      g.addColorStop(0.86,"rgba(0,17,83,0.42)");
+      g.addColorStop(1,   "rgba(0,17,83,0)");
+      return g;
+    }
+    function nodeColour(a){
+      var p = (Math.cos(a)+1)/2;   /* teal -> navy */
+      return "rgb("+Math.round(10-p*10)+","+Math.round(126-p*109)+","+Math.round(150-p*67)+")";
+    }
+    function draw(time){
+      ctx.clearRect(0,0,W,H);
+      mx += (tx-mx)*0.045; my += (ty-my)*0.045;
+      var cx = W*0.60, cy = H*0.46;
+      for (var i=0;i<RINGS.length;i++){
+        var R = RINGS[i];
+        ctx.save();
+        ctx.translate(cx + mx*26*R.depth, cy + my*18*R.depth);
+        ctx.rotate(R.tilt);
+        ctx.beginPath();
+        ctx.ellipse(0,0,R.rx,R.ry,0,0,Math.PI*2);
+        ctx.strokeStyle = ringStroke(R.rx);
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = 0.13 + R.depth*0.22;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        for (var n=0;n<R.nodes;n++){
+          var a = R.ph + time*R.spd + (n/R.nodes)*Math.PI*2;
+          var px = Math.cos(a)*R.rx, py = Math.sin(a)*R.ry;
+          var size = 1.4 + R.depth*1.8;
+          ctx.fillStyle = nodeColour(a);
+          ctx.beginPath(); ctx.arc(px,py,size*6,0,Math.PI*2);
+          ctx.globalAlpha = 0.07; ctx.fill();
+          ctx.beginPath(); ctx.arc(px,py,size,0,Math.PI*2);
+          ctx.globalAlpha = 0.42 + R.depth*0.38; ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    }
+    window.addEventListener("resize", resize);
+    window.addEventListener("orientationchange", resize);
+    window.addEventListener("mousemove", function(e){
+      tx = (e.clientX/window.innerWidth - 0.5)*2;
+      ty = (e.clientY/window.innerHeight - 0.5)*2;
+    }, {passive:true});
+    resize();
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+})();
+</script>
+</body>
+</html>
