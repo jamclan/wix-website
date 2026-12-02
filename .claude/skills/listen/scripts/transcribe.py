@@ -31,7 +31,13 @@ def main():
     from faster_whisper import WhisperModel
 
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
-    segments, info = model.transcribe(a.file, language=a.language, vad_filter=True)
+    # Decode with ffmpeg (handles WhatsApp .ogg/.opus, video, etc.) to 16 kHz mono float32
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", a.file,
+                          "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segments, info = model.transcribe(audio, language=a.language, vad_filter=True)
 
     lines = [f"# Transcript: {os.path.basename(a.file)}", "",
              f"- Language: {info.language} ({info.language_probability:.0%})",

@@ -26,7 +26,7 @@ reads the transcript and does the actual work.
    - First run installs `faster-whisper` and downloads the model (needs network
      access to `huggingface.co`). If that host is blocked, tell the user it must be
      allowed in the environment's network settings.
-   - Video files work too — the audio track is extracted automatically.
+   - Video files and WhatsApp voice notes (.ogg/.opus) work — ffmpeg decodes them.
 
 3. **Understand and deliver.** Read the full transcript, then give what the user
    asked for. If they didn't say, default to:
