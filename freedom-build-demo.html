@@ -1,45 +1,69 @@
-<!-- Pillar Digital Freedom Build site: paste into the Custom Code element (Section 1). Buttons link to #book, the calendar section below. -->
+<!-- Pillar Digital Freedom Build site (Pillar Suite branding): paste into the Custom Code element (Section 1). Buttons link to #book, the calendar section below. -->
 <style>
-.pdf{font-family:Arial,Helvetica,sans-serif;color:#0D1B2E;line-height:1.6;margin:0 auto;max-width:1040px;padding:0 20px}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@300;400;500&display=swap');
+.pdf{font-family:'Outfit',Arial,Helvetica,sans-serif;font-weight:300;color:#0D1B2E;line-height:1.65;background:#fff;-webkit-font-smoothing:antialiased}
 .pdf *{box-sizing:border-box}
-.pdf .hero{padding:72px 0 56px;text-align:center}
-.pdf .kick{color:#B8882A;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:0 0 12px}
-.pdf h1{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 16px}
-.pdf .sub{font-size:19px;color:#5F6E80;max-width:620px;margin:0 auto 28px}
-.pdf .btn{display:inline-block;background:#B8882A;color:#fff;text-decoration:none;font-weight:700;padding:16px 32px;border-radius:10px;font-size:17px}
-.pdf .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:24px 0 56px}
-.pdf .card{background:#F7F4EF;border-radius:14px;padding:24px}
-.pdf .card h3{margin:0 0 8px;font-size:19px}
-.pdf .card p{margin:0;color:#5F6E80}
-.pdf .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center;padding:40px 0 56px;border-top:1px solid #E6E0D6}
-.pdf .about h2,.pdf .faq h2{font-size:28px;margin:0 0 12px}
-.pdf .about p{color:#5F6E80;margin:0 0 12px}
-.pdf .faq{padding:40px 0 64px;border-top:1px solid #E6E0D6}
-.pdf .faq h4{margin:20px 0 4px;font-size:17px}
-.pdf .faq p{margin:0;color:#5F6E80}
-.pdf .cta{text-align:center;padding:0 0 48px}
+.pdf .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.pdf h1,.pdf h2,.pdf h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.pdf em{font-style:italic;color:#B8882A}
+.pdf .kick{display:inline-flex;align-items:center;gap:10px;color:#B8882A;font-weight:500;letter-spacing:.22em;text-transform:uppercase;font-size:12px;margin:0 0 18px}
+.pdf .kick:before,.pdf .kick:after{content:"";width:24px;height:1px;background:#B8882A}
+.pdf .btn{display:inline-block;background:#B8882A;color:#fff;text-decoration:none;font-weight:500;padding:16px 32px;font-size:16px;border:1px solid #B8882A;transition:background .2s}
+.pdf .btn:hover{background:#D4A043}
+.pdf .hero{background:radial-gradient(ellipse at 50% 0%,#2a2a22 0%,#0D1B2E 60%);color:#fff;padding:80px 0 72px;text-align:center}
+.pdf .badge{display:inline-block;border:1px solid rgba(184,136,42,.45);background:rgba(184,136,42,.08);color:#D4A043;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:7px 14px;margin:0 0 26px}
+.pdf h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:0 0 18px}
+.pdf .sub{font-size:18px;color:rgba(255,255,255,.65);max-width:600px;margin:0 auto 32px}
+.pdf .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:64px 0}
+.pdf .card{background:#F7F4EF;border-top:3px solid #B8882A;padding:28px 24px}
+.pdf .card .n{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;color:#B8882A;line-height:1;margin:0 0 10px}
+.pdf .card h3{margin:0 0 8px;font-size:23px;line-height:1.2}
+.pdf .card p{margin:0;color:#6B7A8D;font-size:16px}
+.pdf .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center;padding:56px 0 64px;border-top:1px solid #E6E0D6}
+.pdf .about h2,.pdf .faq h2{font-size:clamp(32px,4.5vw,44px);line-height:1.1;margin:0 0 14px}
+.pdf .about p{color:#6B7A8D;margin:0 0 12px}
+.pdf .about .card{background:#0D1B2E;color:#fff;border-top-color:#B8882A}
+.pdf .about .card p{color:rgba(255,255,255,.65)}
+.pdf .faqwrap{background:#F7F4EF}
+.pdf .faq{padding:64px 0 56px;max-width:760px}
+.pdf .faq h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:22px;margin:0;padding:22px 0 4px;border-top:1px solid #E6E0D6}
+.pdf .faq p{margin:0 0 20px;color:#6B7A8D}
+.pdf .cta{background:radial-gradient(ellipse at 50% 0%,#2a2a22 0%,#0D1B2E 60%);color:#fff;text-align:center;padding:72px 0}
+.pdf .cta h2{font-size:clamp(32px,4.5vw,46px);line-height:1.1;margin:0 0 26px}
+.pdf .cta small{display:block;margin-top:16px;color:rgba(255,255,255,.45);font-size:13px}
 </style>
 <div class="pdf">
-  <section class="hero">
-    <p class="kick">Pillar Digital</p>
-    <h1>Stop chasing leads. Get your evenings back.</h1>
+  <section class="hero"><div class="wrap">
+    <div class="badge">✦ Pillar Digital</div>
+    <h1>Stop chasing leads.<br><em>Get your evenings back.</em></h1>
     <p class="sub">Simple booking and follow-up systems for coaches, educators and service business owners who are tired of doing it all by hand.</p>
     <a class="btn" href="#book">Book with me</a>
-  </section>
-  <section class="grid">
-    <div class="card"><h3>Bookings on autopilot</h3><p>People pick a time that suits them and it lands straight in your calendar. No back-and-forth emails.</p></div>
-    <div class="card"><h3>Every lead in one place</h3><p>Each booking drops into your pipeline, tagged and ready, so you always know who's next.</p></div>
-    <div class="card"><h3>Follow-up that just happens</h3><p>A confirmation goes out straight away, and reminders follow so people actually turn up.</p></div>
-  </section>
-  <section class="about">
-    <div><h2>Hi, I'm James</h2><p>I spent years in education, including time as a school principal, before starting my own business. For a long while I was the bottleneck: every lead and every follow-up went through me.</p><p>Simple systems changed that. Now I help other business owners set up the same, so they can grow without being on call all the time.</p></div>
-    <div class="card"><h3>Not sure where to start?</h3><p>Book a free 30-minute Freedom Call and we'll find the first task to take off your plate.</p><p style="margin-top:16px"><a class="btn" href="#book">Book with me</a></p></div>
-  </section>
-  <section class="faq">
-    <h2>Common questions</h2>
+  </div></section>
+
+  <div class="wrap">
+    <section class="grid">
+      <div class="card"><div class="n">01</div><h3>Bookings on autopilot</h3><p>People pick a time that suits them and it lands straight in your calendar. No back-and-forth emails.</p></div>
+      <div class="card"><div class="n">02</div><h3>Every lead in one place</h3><p>Each booking drops into your pipeline, tagged and ready, so you always know who's next.</p></div>
+      <div class="card"><div class="n">03</div><h3>Follow-up that just happens</h3><p>A confirmation goes out straight away, and reminders follow so people actually turn up.</p></div>
+    </section>
+
+    <section class="about">
+      <div><p class="kick">About</p><h2>Hi, <em>I'm James.</em></h2><p>I spent years in education, including time as a school principal, before starting my own business. For a long while I was the bottleneck: every lead and every follow-up went through me.</p><p>Simple systems changed that. Now I help other business owners set up the same, so they can grow without being on call all the time.</p></div>
+      <div class="card"><h3>Not sure where to start?</h3><p>Book a free 30-minute Freedom Call and we'll find the first task to take off your plate.</p><p style="margin-top:20px"><a class="btn" href="#book">Book with me</a></p></div>
+    </section>
+  </div>
+
+  <div class="faqwrap"><div class="wrap"><section class="faq">
+    <p class="kick">Questions</p>
+    <h2>Common <em>questions.</em></h2>
     <h4>Do I need to be good with tech?</h4><p>No. If you can send an email, you'll be fine. I'll explain everything in plain English.</p>
     <h4>What happens on the free call?</h4><p>We look at where your time is going and map out the one system that would free up the most of it.</p>
     <h4>Can I change my booking?</h4><p>Yes. Every confirmation email has a reschedule link.</p>
-  </section>
-  <div class="cta"><a class="btn" href="#book">Book with me</a></div>
+  </section></div></div>
+
+  <section class="cta"><div class="wrap">
+    <h2>Ready to get <em>your time back?</em></h2>
+    <a class="btn" href="#book">Book with me</a>
+    <small>Free · 30 minutes · No obligation</small>
+  </div></section>
 </div>
