@@ -1,123 +1,45 @@
+<!-- Pillar Digital Freedom Build site: paste into the Custom Code element (Section 1). Buttons link to #book, the calendar section below. -->
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@300;400;500&display=swap');
-.pd-freedom{--navy:#0d1b2e;--gold:#b8882a;--gold-lt:#d4a043;--cream:#f7f4ef;--muted:#5f6e80;--line:#e6e0d6;
-  font-family:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:300;font-size:17px;line-height:1.65;color:var(--navy);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.pd-freedom *{box-sizing:border-box;margin:0;padding:0}
-.pd-freedom a{text-decoration:none}
-.pd-freedom .pd-wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.pd-freedom h1,.pd-freedom h2,.pd-freedom h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
-.pd-freedom h1{font-size:42px}
-.pd-freedom h2{font-size:34px}
-.pd-freedom h3{font-size:24px}
-.pd-freedom em{font-style:italic;color:var(--gold)}
-.pd-freedom section{padding:64px 0}
-.pd-freedom .pd-eyebrow{display:block;text-transform:uppercase;letter-spacing:.2em;font-size:12px;font-weight:500;color:var(--gold);margin-bottom:14px}
-.pd-freedom .pd-btn{display:block;text-align:center;background:var(--gold);color:#fff;font-weight:500;font-size:16px;padding:16px 28px;border:1px solid var(--gold)}
-.pd-freedom .pd-btn:hover{background:var(--gold-lt)}
-
-/* hero */
-.pd-freedom .pd-hero{background:radial-gradient(ellipse at 60% 0%,#2a2a22 0%,var(--navy) 60%);color:#fff;padding:56px 0 64px}
-.pd-freedom .pd-brand{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;margin-bottom:48px}
-.pd-freedom .pd-brand span{color:var(--gold);font-style:italic}
-.pd-freedom .pd-hero p{color:rgba(255,255,255,.7);font-size:18px;margin:22px 0 32px;max-width:560px}
-.pd-freedom .pd-hero .pd-note{font-size:14px;color:rgba(255,255,255,.45);margin:14px 0 0}
-
-/* benefits */
-.pd-freedom .pd-benefits{display:grid;gap:16px;margin-top:32px}
-.pd-freedom .pd-benefit{border:1px solid var(--line);border-top:3px solid var(--gold);padding:28px 24px}
-.pd-freedom .pd-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:36px;color:var(--gold);line-height:1}
-.pd-freedom .pd-benefit h3{margin:10px 0 8px}
-.pd-freedom .pd-benefit p{color:var(--muted);font-size:16px}
-
-/* about */
-.pd-freedom .pd-about{background:var(--cream)}
-.pd-freedom .pd-about p{color:var(--muted);margin-top:16px}
-.pd-freedom .pd-about .pd-btn{margin-top:28px}
-
-/* faq */
-.pd-freedom details{border-bottom:1px solid var(--line);padding:20px 0}
-.pd-freedom details:first-of-type{border-top:1px solid var(--line);margin-top:28px}
-.pd-freedom summary{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
-.pd-freedom summary::-webkit-details-marker{display:none}
-.pd-freedom summary:after{content:"+";color:var(--gold);font-family:'Outfit',sans-serif;font-weight:300}
-.pd-freedom details[open] summary:after{content:"–"}
-.pd-freedom details p{color:var(--muted);margin-top:10px;font-size:16px}
-
-/* closing */
-.pd-freedom .pd-close{background:var(--navy);color:#fff;text-align:center}
-.pd-freedom .pd-close p{color:rgba(255,255,255,.65);margin:16px auto 28px;max-width:520px}
-
-/* tablet and up */
-@media (min-width:720px){
-  .pd-freedom section{padding:88px 0}
-  .pd-freedom h1{font-size:64px}
-  .pd-freedom h2{font-size:46px}
-  .pd-freedom .pd-hero{padding:72px 0 96px}
-  .pd-freedom .pd-btn{display:inline-block}
-  .pd-freedom .pd-benefits{grid-template-columns:repeat(3,1fr);gap:20px}
-  .pd-freedom .pd-about .pd-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
-  .pd-freedom .pd-faq .pd-wrap{max-width:780px}
-}
+.pdf{font-family:Arial,Helvetica,sans-serif;color:#0D1B2E;line-height:1.6;margin:0 auto;max-width:1040px;padding:0 20px}
+.pdf *{box-sizing:border-box}
+.pdf .hero{padding:72px 0 56px;text-align:center}
+.pdf .kick{color:#B8882A;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin:0 0 12px}
+.pdf h1{font-size:clamp(32px,6vw,56px);line-height:1.1;margin:0 0 16px}
+.pdf .sub{font-size:19px;color:#5F6E80;max-width:620px;margin:0 auto 28px}
+.pdf .btn{display:inline-block;background:#B8882A;color:#fff;text-decoration:none;font-weight:700;padding:16px 32px;border-radius:10px;font-size:17px}
+.pdf .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:24px 0 56px}
+.pdf .card{background:#F7F4EF;border-radius:14px;padding:24px}
+.pdf .card h3{margin:0 0 8px;font-size:19px}
+.pdf .card p{margin:0;color:#5F6E80}
+.pdf .about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center;padding:40px 0 56px;border-top:1px solid #E6E0D6}
+.pdf .about h2,.pdf .faq h2{font-size:28px;margin:0 0 12px}
+.pdf .about p{color:#5F6E80;margin:0 0 12px}
+.pdf .faq{padding:40px 0 64px;border-top:1px solid #E6E0D6}
+.pdf .faq h4{margin:20px 0 4px;font-size:17px}
+.pdf .faq p{margin:0;color:#5F6E80}
+.pdf .cta{text-align:center;padding:0 0 48px}
 </style>
-
-<div class="pd-freedom">
-
-  <section class="pd-hero"><div class="pd-wrap">
-    <div class="pd-brand">Pillar <span>Digital</span></div>
-    <span class="pd-eyebrow">Freedom Call</span>
-    <h1>Stop being the bottleneck.<br><em>Get your time back.</em></h1>
-    <p>For coaches, educators and service business owners who are tired of chasing leads, confirming bookings and following up by hand every night.</p>
-    <a class="pd-btn" href="#book">Book with me</a>
-    <div class="pd-note">A free 30-minute call. You'll leave with a clear next step either way.</div>
-  </div></section>
-
-  <section><div class="pd-wrap">
-    <span class="pd-eyebrow">What changes</span>
-    <h2>Three things that <em>run without you.</em></h2>
-    <div class="pd-benefits">
-      <div class="pd-benefit">
-        <div class="pd-num">01</div>
-        <h3>Bookings that look after themselves</h3>
-        <p>People choose a time that suits them and it lands straight in your calendar. No more back-and-forth emails.</p>
-      </div>
-      <div class="pd-benefit">
-        <div class="pd-num">02</div>
-        <h3>Every lead in one place</h3>
-        <p>Each new booking drops into your pipeline, tagged and ready, so you always know who's who and what's next.</p>
-      </div>
-      <div class="pd-benefit">
-        <div class="pd-num">03</div>
-        <h3>Follow-up you don't have to remember</h3>
-        <p>A confirmation goes out straight away, and reminders follow so people actually turn up.</p>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="pd-about"><div class="pd-wrap">
-    <div>
-      <span class="pd-eyebrow">About James</span>
-      <h2>G'day, <em>I'm James.</em></h2>
-    </div>
-    <div>
-      <p>I spent years in education, including time as a school principal, before building my own business. For a long while I was the bottleneck: every lead, every booking and every follow-up went through me.</p>
-      <p>Systems changed that. Now I run my business from Kuala Lumpur with my family close by, and I help other business owners set up the same simple systems so they can grow without being on call all the time.</p>
-      <a class="pd-btn" href="#book">Book with me</a>
-    </div>
-  </div></section>
-
-  <section class="pd-faq"><div class="pd-wrap">
-    <span class="pd-eyebrow">Common questions</span>
-    <h2>Good to <em>know.</em></h2>
-    <details><summary>What happens on the call?</summary><p>We look at where your time is going, find the one task that's costing you the most, and map out how a simple system could take it off your plate.</p></details>
-    <details><summary>Do I need to be good with tech?</summary><p>Not at all. If you can send an email, you'll be fine. I'll explain everything in plain English.</p></details>
-    <details><summary>Is there any cost?</summary><p>The call is free. If you'd like help building the system afterwards, I'll walk you through the options, with no pressure either way.</p></details>
-  </div></section>
-
-  <section class="pd-close"><div class="pd-wrap">
-    <h2>Ready to get <em>your evenings back?</em></h2>
-    <p>Pick a time below and let's find the first thing to take off your plate.</p>
-    <a class="pd-btn" href="#book">Book with me</a>
-  </div></section>
-
-  <div id="book"></div>
+<div class="pdf">
+  <section class="hero">
+    <p class="kick">Pillar Digital</p>
+    <h1>Stop chasing leads. Get your evenings back.</h1>
+    <p class="sub">Simple booking and follow-up systems for coaches, educators and service business owners who are tired of doing it all by hand.</p>
+    <a class="btn" href="#book">Book with me</a>
+  </section>
+  <section class="grid">
+    <div class="card"><h3>Bookings on autopilot</h3><p>People pick a time that suits them and it lands straight in your calendar. No back-and-forth emails.</p></div>
+    <div class="card"><h3>Every lead in one place</h3><p>Each booking drops into your pipeline, tagged and ready, so you always know who's next.</p></div>
+    <div class="card"><h3>Follow-up that just happens</h3><p>A confirmation goes out straight away, and reminders follow so people actually turn up.</p></div>
+  </section>
+  <section class="about">
+    <div><h2>Hi, I'm James</h2><p>I spent years in education, including time as a school principal, before starting my own business. For a long while I was the bottleneck: every lead and every follow-up went through me.</p><p>Simple systems changed that. Now I help other business owners set up the same, so they can grow without being on call all the time.</p></div>
+    <div class="card"><h3>Not sure where to start?</h3><p>Book a free 30-minute Freedom Call and we'll find the first task to take off your plate.</p><p style="margin-top:16px"><a class="btn" href="#book">Book with me</a></p></div>
+  </section>
+  <section class="faq">
+    <h2>Common questions</h2>
+    <h4>Do I need to be good with tech?</h4><p>No. If you can send an email, you'll be fine. I'll explain everything in plain English.</p>
+    <h4>What happens on the free call?</h4><p>We look at where your time is going and map out the one system that would free up the most of it.</p>
+    <h4>Can I change my booking?</h4><p>Yes. Every confirmation email has a reschedule link.</p>
+  </section>
+  <div class="cta"><a class="btn" href="#book">Book with me</a></div>
 </div>
